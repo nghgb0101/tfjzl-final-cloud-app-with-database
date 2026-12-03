@@ -17,18 +17,6 @@
                 <a class="btn btn-link" href="#">{{ user.first_name }}({{ user.username }})</a>
                 <a class="btn btn-link" href="{% url 'onlinecourse:logout' %}">Logout</a>
             </li>
-            {% else %}
-            <li>
-                <form class="form-inline" action="{% url 'onlinecourse:login' %}" method="post">
-                    {% csrf_token %}
-                    <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Username" name="username" >
-                        <input type="password" class="form-control" placeholder="Password" name="password" >
-                        <button class="btn btn-primary" type="submit">Login</button>
-                        <a class="btn btn-link" href="{% url 'onlinecourse:registration' %}">Sign Up</a>
-                    </div>
-                </form>
-            </li>
             {% endif %}
         </ul>
     </div>
@@ -36,7 +24,7 @@
 <div class="container-fluid">
     {% if grade > 80 %}
     <div class="alert alert-success">
-       <b>Congratulations, {{ user.first_name|default:user.username }}!</b> You have passed the exam and completed the course with score {{ grade }}/100
+        <b>Congratulations, {{ user.first_name|default:user.username }}!</b> You have passed the exam and completed the course with score {{ grade }}/100
     </div>
     {% else %}
     <div class="alert alert-danger">
@@ -54,13 +42,13 @@
                 <div class="form-check">
                     {% if choice.is_correct and choice in choices %}
                     <div class="text-success">Correct answer: {{ choice.content }}</div>
-                    {% else %}{% if choice.is_correct and not choice in choices %}
+                    {% elif choice.is_correct and not choice in choices %}
                     <div class="text-warning">Not selected: {{ choice.content }}</div>
-                    {% else %}{% if not choice.is_correct and choice in choices %}
+                    {% elif not choice.is_correct and choice in choices %}
                     <div class="text-danger">Wrong answer: {{ choice.content }}</div>
                     {% else %}
                     <div>{{ choice.content }}</div>
-                    {% endif %}{% endif %}{% endif %}
+                    {% endif %}
                 </div>
                 {% endfor %}
             </div>
